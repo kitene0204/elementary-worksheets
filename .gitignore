@@ -1,0 +1,13 @@
+# Vercel 배포 설정 및 캐시 폴더 무시
+.vercel
+
+# Node.js 패키지 폴더 무시
+node_modules
+
+# 운영체제 임시 파일 무시
+.DS_Store
+Thumbs.db
+
+# 환경변수 파일 무시 (보안 유지)
+.env
+.env.*

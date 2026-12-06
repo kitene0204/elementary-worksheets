@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>놀이공원 수학 여행 - 초등학교 1학년 덧셈 수준별 학습지</title>
+
+  <!-- 인터넷 연결이 가능할 때 깔끔한 한글 글꼴(Noto Sans KR)을 불러옵니다.
+       오프라인 환경에서는 컴퓨터에 기본 설치된 맑은 고딕(Malgun Gothic) 등으로 자동 표시됩니다. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       [1] 기본 문서 설정 및 A4 인쇄 규칙
+       - 모든 박스 크기에 테두리와 여백이 포함되도록 box-sizing을 설정합니다.
+       - 인쇄 시 배경색과 테두리 색상이 빠지지 않도록 print-color-adjust를 켭니다.
+       ===================================================================== */
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+      color: #1e293b; /* 흑백 인쇄에서도 글자가 선명하게 보이도록 진한 남회색 사용 */
+      background-color: #eef2f7; /* 화면에서 종이와 구분되도록 연한 회색 배경 적용 */
+    }
+
+    /* A4 세로 용지 크기와 기본 여백(0)을 지정합니다. */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    /* =====================================================================
+       [2] 화면 상단 인쇄 도구 모음 (.no-print)
+       - 실제 종이 인쇄 시에는 @media print 규칙으로 완전히 숨겨집니다.
+       ===================================================================== */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #1e293b;
+      color: #ffffff;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.2);
+    }
+
+    .toolbar-guide {
+      font-size: 14px;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toolbar-guide strong {
+      color: #fde047;
+    }
+
+    .print-btn {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.2s ease;
+    }
+
+    .print-btn:hover {
+      background: #1d4ed8;
+    }
+
+    /* 메인 학습지 목록으로 돌아가는 버튼 (인쇄 시 .no-print와 함께 숨겨짐) */
+    .back-btn {
+      background: #334155;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: #475569;
+    }
+
+    /* =====================================================================
+       [3] A4 용지 1장을 뜻하는 .page 컨테이너
+       - A4 실제 크기는 210mm x 297mm이지만, 미세한 오차로 빈 페이지가
+         추가되는 것을 막기 위해 높이를 296mm로 안전하게 설정합니다.
+       ===================================================================== */
+    .page {
+      width: 210mm;
+      height: 296mm;
+      padding: 12mm 15mm;
+      margin: 20px auto;
+      background: #ffffff;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* 인쇄할 때만 적용되는 스타일 */
+    @media print {
+      html, body {
+        background: #ffffff;
+      }
+
+      /* 인쇄 버튼 모음은 종이에 나오지 않도록 숨깁니다. */
+      .no-print {
+        display: none !important;
+      }
+
+      /* 각 .page가 정확히 A4 한 장씩 차지하도록 강제 페이지 나눔을 적용합니다. */
+      .page {
+        margin: 0;
+        box-shadow: none;
+        break-after: page;
+        page-break-after: always;
+      }
+
+      /* 마지막 페이지 뒤에는 빈 페이지가 생기지 않도록 페이지 나눔을 끕니다. */
+      .page:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+    }
+
+    /* =====================================================================
+       [4] 수준별 포인트 색상 테마 (변수 활용)
+       - 각 수준(1수준: 파랑, 2수준: 주황, 3수준: 초록, 정답지: 보라)마다
+         테두리와 배지 색상을 다르게 지정하여 한눈에 구분되게 합니다.
+       ===================================================================== */
+    .theme-level1 {
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --accent-border: #7dd3fc;
+    }
+
+    .theme-level2 {
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --accent-border: #fcd34d;
+    }
+
+    .theme-level3 {
+      --accent: #059669;
+      --accent-soft: #d1fae5;
+      --accent-border: #6ee7b7;
+    }
+
+    .theme-answer {
+      --accent: #4f46e5;
+      --accent-soft: #eef2ff;
+      --accent-border: #a5b4fc;
+    }
+
+    /* =====================================================================
+       [5] 학습지 상단 머리글(.sheet-header)
+       ===================================================================== */
+    .sheet-header {
+      border: 2px solid var(--accent);
+      border-radius: 14px;
+      padding: 10px 14px;
+      background: #ffffff;
+      margin-bottom: 4mm;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1.5px dashed #cbd5e1;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+    }
+
+    .header-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-illust {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent-border);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .level-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+      letter-spacing: 0.3px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+
+    .sheet-subtitle {
+      margin: 2px 0 0 0;
+      font-size: 13px;
+      font-weight: 500;
+      color: #334155;
+    }
+
+    /* 학년/반/이름 기입 칸 */
+    .student-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1e293b;
+      background: #f8fafc;
+      border: 1.5px solid #94a3b8;
+      border-radius: 10px;
+      padding: 8px 12px;
+      white-space: nowrap;
+    }
+
+    .blank-line {
+      display: inline-block;
+      border-bottom: 1.5px solid #334155;
+      height: 18px;
+      vertical-align: bottom;
+    }
+
+    .blank-class {
+      width: 28px;
+    }
+
+    .blank-name {
+      width: 72px;
+    }
+
+    .header-guide {
+      font-size: 13px;
+      font-weight: 500;
+      color: #1e293b;
+      background: var(--accent-soft);
+      border-radius: 8px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .square-symbol {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      border: 2px solid #0f172a;
+      background: #ffffff;
+      vertical-align: -2px;
+      margin: 0 2px;
+      border-radius: 2px;
+    }
+
+    /* =====================================================================
+       [6] 문제 영역 (.problems-list & .problem-card)
+       - 5개 문제가 A4 한 장 높이를 균등하게 채우도록 flex 레이아웃 사용
+       ===================================================================== */
+    .problems-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 3.2mm;
+    }
+
+    .problem-card {
+      flex: 1;
+      border: 1.5px solid #64748b;
+      border-left: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 9px 14px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .problem-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    /* 문제 번호 원형 배지 */
+    .problem-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* 1학년 학생이 읽기 쉽도록 글자 크기와 줄 간격을 넉넉히 설정 */
+    .problem-text {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 500;
+      line-height: 1.5;
+      color: #0f172a;
+      word-break: keep-all; /* 한글 단어가 어색하게 끊기지 않도록 보호 */
+    }
+
+    /* 식과 답을 적는 하단 영역 */
+    .answer-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 8px;
+      padding-left: 36px;
+    }
+
+    .field-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .field-group.expr-group {
+      flex: 1;
+    }
+
+    .field-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      color: #0f172a;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 7px;
+      min-width: 38px;
+    }
+
+    /* 연필로 직접 쓰는 빈 칸 */
+    .write-box {
+      border: 1.5px solid #475569;
+      border-radius: 8px;
+      background: #ffffff;
+      height: 35px;
+    }
+
+    .expr-box {
+      flex: 1;
+      min-width: 190px;
+    }
+
+    .ans-box {
+      width: 66px;
+    }
+
+    .unit-text {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #0f172a;
+      min-width: 22px;
+    }
+
+    /* =====================================================================
+       [7] 하단 바닥글 (.sheet-footer)
+       ===================================================================== */
+    .sheet-footer {
+      margin-top: 3.5mm;
+      padding-top: 6px;
+      border-top: 1px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #475569;
+    }
+
+    .cheer-msg {
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .page-num {
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    /* =====================================================================
+       [8] 4쪽 정답지 전용 스타일
+       - 15개 문제의 식, 답, 풀이 설명이 한 장 안에 깔끔하게 들어가도록 구성
+       ===================================================================== */
+    .answer-sections {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 3mm;
+    }
+
+    .answer-level-box {
+      border: 1.5px solid #64748b;
+      border-radius: 11px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .answer-level-title {
+      padding: 6px 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .bg-l1 { background: #0284c7; }
+    .bg-l2 { background: #d97706; }
+    .bg-l3 { background: #059669; }
+
+    .answer-level-desc {
+      font-size: 11.5px;
+      font-weight: 500;
+      opacity: 0.95;
+    }
+
+    .answer-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .answer-table th,
+    .answer-table td {
+      padding: 5.5px 8px;
+      border-top: 1px solid #cbd5e1;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .answer-table th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #334155;
+      font-size: 11.5px;
+    }
+
+    .answer-table td.col-no {
+      width: 38px;
+      text-align: center;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .answer-table td.col-expr {
+      width: 135px;
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 12.5px;
+    }
+
+    .answer-table td.col-ans {
+      width: 68px;
+      font-weight: 800;
+      color: #b91c1c;
+      font-size: 12.5px;
+    }
+
+    .answer-table td.col-tip {
+      color: #334155;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       화면 상단 인쇄 도구 모음 (인쇄할 때는 자동으로 숨겨집니다)
+       ===================================================================== -->
+  <div class="toolbar no-print">
+    <a href="../../../index.html" class="back-btn">← 학습지 목록으로</a>
+    <div class="toolbar-guide">
+      <span>🖨️ 인쇄 설정 팁: 용지 크기를 <strong>A4</strong>로 맞추고, <strong>'배경 그래픽'</strong>을 체크하면 색상이 예쁘게 출력됩니다.</span>
+    </div>
+    <button type="button" class="print-btn" onclick="window.print()">
+      인쇄하기 / PDF로 저장
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       1쪽: 1수준 학습지 — 받아올림이 없는 한 자리 수 덧셈 (합 9 이하)
+       ===================================================================== -->
+  <section class="page theme-level1" data-level="1">
+    <header class="sheet-header">
+      <div class="header-top">
+        <div class="header-title-wrap">
+          <!-- 놀이공원 관람차 & 풍선 일러스트 (인라인 SVG) -->
+          <div class="header-illust" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="21" r="14" stroke="#0284c7" stroke-width="2.5" fill="#ffffff"/>
+              <circle cx="24" cy="21" r="3" fill="#0284c7"/>
+              <line x1="24" y1="7" x2="24" y2="35" stroke="#38bdf8" stroke-width="1.8"/>
+              <line x1="10" y1="21" x2="38" y2="21" stroke="#38bdf8" stroke-width="1.8"/>
+              <line x1="14" y1="11" x2="34" y2="31" stroke="#38bdf8" stroke-width="1.8"/>
+              <line x1="34" y1="11" x2="14" y2="31" stroke="#38bdf8" stroke-width="1.8"/>
+              <path d="M16 41L24 23L32 41" stroke="#0369a1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="13" y1="41" x2="35" y2="41" stroke="#0369a1" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="24" cy="7" r="2.8" fill="#f43f5e"/>
+              <circle cx="38" cy="21" r="2.8" fill="#f59e0b"/>
+              <circle cx="10" cy="21" r="2.8" fill="#10b981"/>
+              <circle cx="24" cy="35" r="2.8" fill="#8b5cf6"/>
+            </svg>
+          </div>
+          <div>
+            <span class="level-badge">⭐ 1수준</span>
+            <h1 class="sheet-title">놀이공원 수학 여행 - 덧셈 학습지</h1>
+            <p class="sheet-subtitle">받아올림이 없는 한 자리 수 덧셈 (합 9 이하)</p>
+          </div>
+        </div>
+
+        <div class="student-info">
+          <span>1학년 <span class="blank-line blank-class"></span>반</span>
+          <span>이름: <span class="blank-line blank-name"></span></span>
+        </div>
+      </div>
+
+      <div class="header-guide">
+        <span>💡</span>
+        <span>놀이공원 이야기를 천천히 읽고, 알맞은 <strong>덧셈식</strong>과 <strong>답</strong>을 써 보세요.</span>
+      </div>
+    </header>
+
+    <main class="problems-list">
+      <!-- 1수준 문제 1 -->
+      <article class="problem-card">
+        <div class="problem-top">
+          <span class="problem-num">1</span>
+          <p class="problem-text">민수는 놀이공원에서 빨간 풍선 3개와 파란 풍선 4개를 받았어요. 민수가 받은 풍선은 모두 몇 개일까요?</p>
+        </div>
+        <div class="answer-row">
+          <div class="field-group expr-group">
+            <span class="field-label">식</span>
+            <div class="write-box expr-box"></div>
+          </div>
+          <div class="field-group">
+            <span class="field-label">답</span>
+            <div class="write-box ans-box"></div>
+            <span class="unit-text">개</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 1수준 문제 2 -->
+      <article class="problem-card">
+        <div class="problem-top">
+          <span class="problem-num">2</span>
+          <p class="problem-text">회전목마에 어린이 5명이 타고 있어요. 잠시 뒤 3명이 더 탔어요. 회전목마에 탄 어린이는 모두 몇 명일까요?</p>
+        </div>
+        <div class="answer-row">
+          <div class="field-group expr-group">
+            <span class="field-label">식</span>
+            <div class="write-box expr-box"></div>
+          </div>
+          <div class="field-group">
+            <span class="field-label">답</span>
+            <div class="write-box ans-box"></div>
+            <span class="unit-text">명</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 1수준 문제 3 -->
+      <article class="problem-card">
+        <div class="problem-top">
+          <span class="problem-num">3</span>
+          <p class="problem-text">솜사탕 가게에 분홍 솜사탕이 4개, 하얀 솜사탕이 2개 있어요. 솜사탕은 모두 몇 개일까요?</p>
+        </div>
+        <div class="answer-row">
+          <div class="field-group expr-group">
+            <span class="field-label">식</span>
+            <div class="write-box expr-box"></div>
+          </div>
+          <div class="field-group">
+            <span class="field-label">답</span>
+            <div class="write-box ans-box"></div>
+            <span class="unit-text">개</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 1수준 문제 4 -->
+      <article class="problem-card">
+        <div class="problem-top">
+          <span class="problem-num">4</span>
+          <p class="problem-text">초록 범퍼카 6대와 노란 범퍼카 3대가 달리고 있어요. 달리고 있는 범퍼카는 모두 몇 대일까요?</p>
+        </div>
+        <div class="answer-row">
+          <div class="field-group expr-group">
+            <span class="field-label">식</span>
+            <div class="write-box expr-box"></div>
+          </div>
+          <div class="field-group">
+            <span class="field-label">답</span>
+            <div class="write-box ans-box"></div>
+            <span class="unit-text">대</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 1수준 문제 5 -->
+      <article class="problem-card">
+        <div class="problem-top">
+          <span class="problem-num">5</span>
+          <p class="problem-text">지우는 놀이기구 표를 2장 가지고 있어요. 엄마가 표 3장을 더 주셨어요. 지우가 가진 표는 모두 몇 장일까요?</p>
+        </div>
+        <div class="answer-row">
+          <div class="field-group expr-group">
+            <span class="field-label">식</span>
+            <div class="write-box expr-box"></div>
+          </div>
+          <div class="field-group">
+            <span class="field-label">답</span>
+            <div class="write-box ans-box"></div>
+            <span class="unit-text">장</span>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="sheet-footer">
+      <span class="cheer-msg">🎈 참 잘했어요! 두 수를 차근차근 모으면 덧셈이 쉬워져요.</span>
+      <span class="page-num">1 / 4</span>
+    </footer>
+  </section>
+
+  <!-- =====================================================================
+       2쪽: 2수준 학습지 — 받아올림이 있는 (한 자리 수) + (한 자리 수), 합 10~18
+       ===================================================================== -->
+  <section class="page theme-level2" data-level="2">
+    <header class="sheet-header">
+      <div class="header-top">
+        <div class="header-title-wrap">
+          <!-- 놀이공원 풍선 다발 일러스트 (인라인 SVG) -->
+          <div class="header-illust" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
+              <ellipse cx="18" cy="18" rx="8" ry="10" fill="#fb7185" stroke="#be123c" stroke-width="2"/>
+              <ellipse cx="30" cy="15" rx="8" ry="10" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+              <ellipse cx="25" cy="23" rx="7.5" ry="9.5" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2"/>
+              <path d="M18 28C18 35 23 39 24 44" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+              <path d="M30 25C30 33 25 38 24 44" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+              <path d="M25 32.5C25 37 24 41 24 44" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="level-badge">⭐⭐ 2수준</span>
+            <h1 class="sheet-title">놀이공원 수학 여행 - 덧셈 학습지</h1>
+            <p class="sheet-subtitle">받아올림이 있는 한 자리 수의 덧셈 (합 10~18)</p>
+          </div>
+        </div>
+
+        <div class="student-info">
+          <span>1학년 <span class="blank-line blank-class"></span>반</span>
+          <span>이름: <span class="blank-line blank-name"></span></span>
+        </div>
+      </div>
+
+      <div class="header-guide">
+        <span>💡</span>
+        <span><strong>10을 먼저 만들어서</strong> 더하면 큰 수도 쉽고 정확하게 계산할 수 있어요!</span>
+      </div>
+    </header>
+
+    <main class="problems-list">
+      <!-- 2수준 문제 1 -->
+      <article class="problem-card">
+        <div class="problem-top">
+          <span class="problem-num">1</span>
+          <p class="problem-text">꼬마 기차 앞 칸에 7명이 탔어요. 뒤 칸에는 5명이 탔어요. 꼬마 기차에 탄 사람은 모두 몇 명일까요?</p>
+        </div>
+        <div class="answer-row">
+          <div class="field-group expr-group">
+            <span class="field-label">식</span>
+            <div class="write-box expr-box"></div>
+          </div>
+          <div class="field-group">
+            <span class="field-label">답</span>
+            <div class="write-box ans-box"></div>
+            <span class="unit-text">명</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2수준 문제 2 -->
+      <article class="problem-card">
+        <div class="problem-top">
+          <span class="problem-num">2</span>
+          <p class="problem-text">관람차를 타려고 줄을 섰어요. 앞에 8명이 있고, 뒤에 6명이 더 왔어요. 줄을 선 사람은 모두 몇 명일까요?</p>
+        </div>
+        <div class="answer-row">
+          <div class="field-group expr-group">
+            <span class="field-label">식</span>
+            <div class="write-box expr-box"></div>
+          </div>
+          <div class="field-group">
+            <span class="field-label">답</span>
+            <div class="write-box ans-box"></div>
+            <span class="unit-text">명</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2수준 문제 3 -->
+      <article class="problem-card">
+        <div class="problem-top">
+          <span class="problem-num">3</span>
+          <p class="problem-text">간식 가게에서 팝콘을 9통 팔았어요. 오후에 7통을 더 팔았어요. 오늘 판 팝콘은 모두 몇 통일까요?</p>
+        </div>
+        <div class="answer-row">
+          <div class="field-group expr-group">
+            <span class="field-label">식</span>
+            <div class="write-box expr-box"></div>
+          </div>
+          <div class="field-group">
+            <span class="field-label">답</span>
+            <div class="write-box ans-box"></div>
+            <span class="unit-text">통</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2수준 문제 4 -->
+      <article class="problem-card">
+        <div class="problem-top">
+          <span class="problem-num">4</span>
+          <p class="problem-text">서연이는 인형 가게에서 곰 인형 6개와 토끼 인형 5개를 보았어요. 서연이가 본 인형은 모두 몇 개일까요?</p>
+        </div>
+        <div class="answer-row">
+          <div class="field-group expr-group">
+            <span class="field-label">식</span>
+            <div class="write-box expr-box"></div>
+          </div>
+          <div class="field-group">
+            <span class="field-label">답</span>
+            <div class="write-box ans-box"></div>
+            <span class="unit-text">개</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2수준 문제 5 -->
+      <article class="problem-card">
+        <div class="problem-top">
+          <span class="problem-num">5</span>
+          <p class="problem-text">놀이공원에서 별 스티커 9장과 하트 스티커 8장을 모았어요. 모은 스티커는 모두 몇 장일까요?</p>
+        </div>
+        <div class="answer-row">
+          <div class="field-group expr-group">
+            <span class="field-label">식</span>
+            <div class="write-box expr-box"></div>
+          </div>
+          <div class="field-group">
+            <span class="field-label">답</span>
+            <div class="write-box ans-box"></div>
+            <span class="unit-text">장</span>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="sheet-footer">
+      <span class="cheer-msg">🍿 멋져요! 받아올림이 있는 덧셈도 척척 해냈군요!</span>
+      <span class="page-num">2 / 4</span>
+    </footer>
+  </section>
+
+  <!-- =====================================================================
+       3쪽: 3수준 학습지 — □에 알맞은 수를 구하는 덧셈식 (예: 5 + □ = 8)
+       ===================================================================== -->
+  <section class="page theme-level3" data-level="3">
+    <header class="sheet-header">
+      <div class="header-top">
+        <div class="header-title-wrap">
+          <!-- 놀이공원 천막 & 깃발 일러스트 (인라인 SVG) -->
+          <div class="header-illust" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
+              <line x1="24" y1="6" x2="24" y2="14" stroke="#047857" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M24 6L34 9.5L24 13V6Z" fill="#f43f5e"/>
+              <path d="M8 26L24 13L40 26H8Z" fill="#34d399" stroke="#065f46" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M16 26L24 13L32 26H16Z" fill="#fde047" stroke="#065f46" stroke-width="1.8" stroke-linejoin="round"/>
+              <rect x="11" y="26" width="26" height="15" rx="1.5" fill="#ffffff" stroke="#065f46" stroke-width="2"/>
+              <path d="M20 41V32C20 29.8 21.8 28 24 28C26.2 28 28 29.8 28 32V41" fill="#a7f3d0" stroke="#065f46" stroke-width="2"/>
+            </svg>
+          </div>
+          <div>
+            <span class="level-badge">⭐⭐⭐ 3수준</span>
+            <h1 class="sheet-title">놀이공원 수학 여행 - 덧셈 학습지</h1>
+            <p class="sheet-subtitle"><span class="square-symbol"></span>에 알맞은 수를 구하는 덧셈식</p>
+          </div>
+        </div>
+
+        <div class="student-info">
+          <span>1학년 <span class="blank-line blank-class"></span>반</span>
+          <span>이름: <span class="blank-line blank-name"></span></span>
+        </div>
+      </div>
+
+      <div class="header-guide">
+        <span>💡</span>
+        <span>모르는 수를 <span class="square-symbol"></span>로 써서 덧셈식을 세우고, <span class="square-symbol"></span>에 알맞은 수를 구해 보세요. <strong>(보기: 5 + <span class="square-symbol"></span> = 8)</strong></span>
+      </div>
+    </header>
+
+    <main class="problems-list">
+      <!-- 3수준 문제 1 -->
+      <article class="problem-card">
+        <div class="problem-top">
+          <span class="problem-num">1</span>
+          <p class="problem-text">바구니에 풍선이 5개 있어요. 몇 개를 더 넣었더니 모두 8개가 되었어요. 더 넣은 풍선은 몇 개일까요?</p>
+        </div>
+        <div class="answer-row">
+          <div class="field-group expr-group">
+            <span class="field-label">식</span>
+            <div class="write-box expr-box"></div>
+          </div>
+          <div class="field-group">
+            <span class="field-label">답</span>
+            <div class="write-box ans-box"></div>
+            <span class="unit-text">개</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3수준 문제 2 -->
+      <article class="problem-card">
+        <div class="problem-top">
+          <span class="problem-num">2</span>
+          <p class="problem-text">바이킹에 친구 4명이 앉아 있어요. 몇 명이 더 타서 모두 9명이 되었어요. 더 탄 친구는 몇 명일까요?</p>
+        </div>
+        <div class="answer-row">
+          <div class="field-group expr-group">
+            <span class="field-label">식</span>
+            <div class="write-box expr-box"></div>
+          </div>
+          <div class="field-group">
+            <span class="field-label">답</span>
+            <div class="write-box ans-box"></div>
+            <span class="unit-text">명</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3수준 문제 3 -->
+      <article class="problem-card">
+        <div class="problem-top">
+          <span class="problem-num">3</span>
+          <p class="problem-text">책상 위에 놀이기구 표가 몇 장 있었어요. 아빠가 3장을 더 주셔서 모두 7장이 되었어요. 처음에 있던 표는 몇 장일까요?</p>
+        </div>
+        <div class="answer-row">
+          <div class="field-group expr-group">
+            <span class="field-label">식</span>
+            <div class="write-box expr-box"></div>
+          </div>
+          <div class="field-group">
+            <span class="field-label">답</span>
+            <div class="write-box ans-box"></div>
+            <span class="unit-text">장</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3수준 문제 4 -->
+      <article class="problem-card">
+        <div class="problem-top">
+          <span class="problem-num">4</span>
+          <p class="problem-text">유진이는 사탕을 6개 가지고 있어요. 놀이공원에서 몇 개를 더 받아 모두 13개가 되었어요. 더 받은 사탕은 몇 개일까요?</p>
+        </div>
+        <div class="answer-row">
+          <div class="field-group expr-group">
+            <span class="field-label">식</span>
+            <div class="write-box expr-box"></div>
+          </div>
+          <div class="field-group">
+            <span class="field-label">답</span>
+            <div class="write-box ans-box"></div>
+            <span class="unit-text">개</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3수준 문제 5 -->
+      <article class="problem-card">
+        <div class="problem-top">
+          <span class="problem-num">5</span>
+          <p class="problem-text">공 굴리기 놀이에서 공을 몇 개 넣었어요. 동생이 8개를 더 넣어서 모두 14개가 되었어요. 처음에 넣은 공은 몇 개일까요?</p>
+        </div>
+        <div class="answer-row">
+          <div class="field-group expr-group">
+            <span class="field-label">식</span>
+            <div class="write-box expr-box"></div>
+          </div>
+          <div class="field-group">
+            <span class="field-label">답</span>
+            <div class="write-box ans-box"></div>
+            <span class="unit-text">개</span>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="sheet-footer">
+      <span class="cheer-msg">🎪 대단해요! 숨어 있는 □의 숫자까지 찾아낸 수학 탐정이네요!</span>
+      <span class="page-num">3 / 4</span>
+    </footer>
+  </section>
+
+  <!-- =====================================================================
+       4쪽: 전체 정답 및 풀이 (선생님·보호자용)
+       ===================================================================== -->
+  <section class="page theme-answer" data-level="answer">
+    <header class="sheet-header">
+      <div class="header-top" style="border-bottom: none; padding-bottom: 0; margin-bottom: 6px;">
+        <div class="header-title-wrap">
+          <div class="header-illust" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+              <rect x="8" y="6" width="32" height="36" rx="4" fill="#ffffff" stroke="#4f46e5" stroke-width="2.5"/>
+              <path d="M16 18L21 23L32 12" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="15" y1="30" x2="33" y2="30" stroke="#6366f1" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="15" y1="36" x2="27" y2="36" stroke="#6366f1" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="level-badge">정답 및 풀이</span>
+            <h1 class="sheet-title">놀이공원 덧셈 학습지 - 정답지</h1>
+            <p class="sheet-subtitle">1수준 ~ 3수준 모든 문제의 식, 답, 지도 팁</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-guide">
+        <span>👩‍🏫</span>
+        <span>아이가 문제를 푼 뒤, <strong>식</strong>을 바르게 세웠는지와 <strong>단위(개, 명, 대, 장, 통)</strong>를 알맞게 이해했는지 함께 확인해 주세요.</span>
+      </div>
+    </header>
+
+    <main class="answer-sections">
+      <!-- 1수준 정답 표 -->
+      <div class="answer-level-box" data-answer-level="1">
+        <div class="answer-level-title bg-l1">
+          <span>⭐ 1수준 정답</span>
+          <span class="answer-level-desc">받아올림이 없는 한 자리 수 덧셈 (합 9 이하)</span>
+        </div>
+        <table class="answer-table">
+          <thead>
+            <tr>
+              <th style="width: 38px; text-align: center;">번호</th>
+              <th style="width: 135px;">식</th>
+              <th style="width: 68px;">답</th>
+              <th>풀이 설명</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-no">1</td>
+              <td class="col-expr">3 + 4 = 7</td>
+              <td class="col-ans">7 개</td>
+              <td class="col-tip">빨간 풍선 3개와 파란 풍선 4개를 모으면 7개입니다.</td>
+            </tr>
+            <tr>
+              <td class="col-no">2</td>
+              <td class="col-expr">5 + 3 = 8</td>
+              <td class="col-ans">8 명</td>
+              <td class="col-tip">처음 5명에서 3명이 더 타면 모두 8명이 됩니다.</td>
+            </tr>
+            <tr>
+              <td class="col-no">3</td>
+              <td class="col-expr">4 + 2 = 6</td>
+              <td class="col-ans">6 개</td>
+              <td class="col-tip">분홍 솜사탕 4개와 하얀 솜사탕 2개를 더하면 6개입니다.</td>
+            </tr>
+            <tr>
+              <td class="col-no">4</td>
+              <td class="col-expr">6 + 3 = 9</td>
+              <td class="col-ans">9 대</td>
+              <td class="col-tip">초록 범퍼카 6대와 노란 범퍼카 3대를 모으면 9대입니다.</td>
+            </tr>
+            <tr>
+              <td class="col-no">5</td>
+              <td class="col-expr">2 + 3 = 5</td>
+              <td class="col-ans">5 장</td>
+              <td class="col-tip">가지고 있던 2장에 3장을 더 받으면 모두 5장이 됩니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 2수준 정답 표 -->
+      <div class="answer-level-box" data-answer-level="2">
+        <div class="answer-level-title bg-l2">
+          <span>⭐⭐ 2수준 정답</span>
+          <span class="answer-level-desc">받아올림이 있는 한 자리 수 덧셈 (합 10~18)</span>
+        </div>
+        <table class="answer-table">
+          <thead>
+            <tr>
+              <th style="width: 38px; text-align: center;">번호</th>
+              <th style="width: 135px;">식</th>
+              <th style="width: 68px;">답</th>
+              <th>풀이 설명 (10 만들어 더하기)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-no">1</td>
+              <td class="col-expr">7 + 5 = 12</td>
+              <td class="col-ans">12 명</td>
+              <td class="col-tip">5를 3과 2로 가르면 (7 + 3) + 2 = 10 + 2 = 12입니다.</td>
+            </tr>
+            <tr>
+              <td class="col-no">2</td>
+              <td class="col-expr">8 + 6 = 14</td>
+              <td class="col-ans">14 명</td>
+              <td class="col-tip">6을 2와 4로 가르면 (8 + 2) + 4 = 10 + 4 = 14입니다.</td>
+            </tr>
+            <tr>
+              <td class="col-no">3</td>
+              <td class="col-expr">9 + 7 = 16</td>
+              <td class="col-ans">16 통</td>
+              <td class="col-tip">7을 1과 6으로 가르면 (9 + 1) + 6 = 10 + 6 = 16입니다.</td>
+            </tr>
+            <tr>
+              <td class="col-no">4</td>
+              <td class="col-expr">6 + 5 = 11</td>
+              <td class="col-ans">11 개</td>
+              <td class="col-tip">5를 4와 1로 가르면 (6 + 4) + 1 = 10 + 1 = 11입니다.</td>
+            </tr>
+            <tr>
+              <td class="col-no">5</td>
+              <td class="col-expr">9 + 8 = 17</td>
+              <td class="col-ans">17 장</td>
+              <td class="col-tip">8을 1과 7로 가르면 (9 + 1) + 7 = 10 + 7 = 17입니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 3수준 정답 표 -->
+      <div class="answer-level-box" data-answer-level="3">
+        <div class="answer-level-title bg-l3">
+          <span>⭐⭐⭐ 3수준 정답</span>
+          <span class="answer-level-desc">□에 알맞은 수를 구하는 덧셈식</span>
+        </div>
+        <table class="answer-table">
+          <thead>
+            <tr>
+              <th style="width: 38px; text-align: center;">번호</th>
+              <th style="width: 135px;">식</th>
+              <th style="width: 68px;">답</th>
+              <th>풀이 설명 (□에 수 넣어 확인하기)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-no">1</td>
+              <td class="col-expr">5 + □ = 8</td>
+              <td class="col-ans">3 개</td>
+              <td class="col-tip">5에서 몇을 더하면 8이 될까요? 5 + 3 = 8이므로 □ = 3입니다.</td>
+            </tr>
+            <tr>
+              <td class="col-no">2</td>
+              <td class="col-expr">4 + □ = 9</td>
+              <td class="col-ans">5 명</td>
+              <td class="col-tip">4에서 5를 더하면 9가 됩니다. (4 + 5 = 9) 따라서 □ = 5입니다.</td>
+            </tr>
+            <tr>
+              <td class="col-no">3</td>
+              <td class="col-expr">□ + 3 = 7</td>
+              <td class="col-ans">4 장</td>
+              <td class="col-tip">어떤 수에 3을 더하면 7이 됩니다. 4 + 3 = 7이므로 □ = 4입니다.</td>
+            </tr>
+            <tr>
+              <td class="col-no">4</td>
+              <td class="col-expr">6 + □ = 13</td>
+              <td class="col-ans">7 개</td>
+              <td class="col-tip">6 + 4 = 10이고 3이 더 필요하므로 4 + 3 = 7, 즉 6 + 7 = 13입니다.</td>
+            </tr>
+            <tr>
+              <td class="col-no">5</td>
+              <td class="col-expr">□ + 8 = 14</td>
+              <td class="col-ans">6 개</td>
+              <td class="col-tip">8 + 2 = 10이고 4가 더 필요하므로 2 + 4 = 6, 즉 6 + 8 = 14입니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <footer class="sheet-footer">
+      <span class="cheer-msg">🌟 놀이공원 수학 여행 완료! 틀린 문제는 수 모형이나 그림을 그리며 다시 확인해 보세요.</span>
+      <span class="page-num">4 / 4</span>
+    </footer>
+  </section>
+
+</body>
+</html>

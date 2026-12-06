@@ -1,0 +1,26 @@
+{
+  "worksheets": [
+    {
+      "id": "g1-math-001",
+      "code": "001",
+      "grade": 1,
+      "subject": "math",
+      "subjectLabel": "수학",
+      "title": "놀이공원 수학 여행 - 덧셈 수준별 학습지",
+      "unit": "1학년 덧셈",
+      "theme": "놀이공원",
+      "description": "1수준(받아올림 없는 덧셈), 2수준(받아올림 있는 덧셈), 3수준(□에 알맞은 수 구하기) 이야기 문제 각 5개와 정답지로 구성된 A4 4쪽 학습지입니다.",
+      "levels": [
+        "1수준 (합 9 이하)",
+        "2수준 (합 10~18)",
+        "3수준 (□ 구하기)"
+      ],
+      "pages": 4,
+      "problemCount": 15,
+      "hasAnswerKey": true,
+      "createdAt": "2026-12-06",
+      "tags": ["놀이공원", "덧셈", "받아올림", "문장제", "네모구하기"],
+      "path": "worksheets/grade-1/math/001-amusement-park-addition.html"
+    }
+  ]
+}

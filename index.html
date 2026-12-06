@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>초등 1~6학년 수학·사회 수준별 학습지 아카이브</title>
+
+  <!-- 깔끔한 한글 가독성을 위한 Google Fonts (오프라인에서는 맑은 고딕 등으로 대체됨) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- 메인 포털 전용 스타일시트 -->
+  <link rel="stylesheet" href="./assets/css/portal.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       상단 헤더 영역: 사이트 제목 + 누적 현황 요약 카드
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="container">
+      <div class="hero-top">
+        <div class="hero-title-group">
+          <span class="hero-badge">초등학교 1~6학년 맞춤 자료실</span>
+          <h1 class="hero-title">수학 · 사회 수준별 학습지 아카이브</h1>
+          <p class="hero-desc">
+            학년과 과목별로 차곡차곡 쌓이는 A4 인쇄용 수준별 학습지입니다.
+            원하는 학습지를 눌러 바로 미리 보고 인쇄하세요.
+          </p>
+        </div>
+      </div>
+
+      <!-- 누적 통계 요약 카드 4개 (JavaScript가 data/worksheets.json을 읽어 자동 계산) -->
+      <section class="stats-grid" aria-label="누적 학습지 통계">
+        <div class="stat-card">
+          <span class="stat-label">전체 누적 학습지</span>
+          <strong class="stat-value" id="statTotal">0종</strong>
+        </div>
+        <div class="stat-card stat-math">
+          <span class="stat-label">📐 수학 학습지</span>
+          <strong class="stat-value" id="statMath">0종</strong>
+        </div>
+        <div class="stat-card stat-social">
+          <span class="stat-label">🗺️ 사회 학습지</span>
+          <strong class="stat-value" id="statSocial">0종</strong>
+        </div>
+        <div class="stat-card stat-grades">
+          <span class="stat-label">등록된 학년 수</span>
+          <strong class="stat-value" id="statActiveGrades">0 / 6학년</strong>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       본문 영역: 학년 탭, 과목/검색 필터, 학습지 카드 목록
+       ===================================================================== -->
+  <main class="container main-content">
+    <!-- 1~6학년 필터 탭 바 -->
+    <section class="filter-section" aria-label="학습지 분류 및 검색">
+      <div class="grade-tabs" id="gradeTabs" role="tablist" aria-label="학년 선택">
+        <!-- JavaScript에서 전체 + 1~6학년 탭을 동적으로 생성합니다 -->
+      </div>
+
+      <!-- 과목 필터 버튼 + 키워드 검색창 -->
+      <div class="sub-filter-row">
+        <div class="subject-pills" id="subjectPills" role="group" aria-label="과목 선택">
+          <button type="button" class="subject-pill active" data-subject="all">전체 과목</button>
+          <button type="button" class="subject-pill" data-subject="math">📐 수학</button>
+          <button type="button" class="subject-pill" data-subject="social">🗺️ 사회</button>
+        </div>
+
+        <div class="search-wrap">
+          <label for="searchInput" class="sr-only">학습지 검색</label>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="단원, 소재, 키워드 검색 (예: 놀이공원, 덧셈, 우리 고장)"
+            autocomplete="off"
+          />
+          <button type="button" id="resetFilterBtn" class="reset-btn">초기화</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 현재 선택된 필터 안내 및 건수 표시 -->
+    <div class="result-bar">
+      <p class="result-summary" id="resultSummary">학습지 목록을 불러오는 중입니다...</p>
+    </div>
+
+    <!-- 학습지 카드가 표시되는 그리드 영역 -->
+    <section class="worksheet-grid" id="worksheetGrid" aria-live="polite">
+      <!-- JavaScript에서 data/worksheets.json을 읽어 카드들을 렌더링합니다 -->
+    </section>
+
+    <!-- 선택한 조건에 해당하는 학습지가 아직 없을 때 보여주는 안내 영역 -->
+    <section class="empty-state hidden" id="emptyState">
+      <div class="empty-icon" aria-hidden="true">📂</div>
+      <h2 class="empty-title" id="emptyTitle">아직 등록된 학습지가 없습니다</h2>
+      <p class="empty-desc" id="emptyDesc">
+        이 학년과 과목의 학습지는 앞으로 순서대로 누적될 예정입니다.
+      </p>
+      <button type="button" class="btn-primary" id="showAllBtn">전체 학습지 보기</button>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       하단 푸터
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>초등 1~6학년 수학·사회 수준별 학습지 아카이브 · 모든 학습지는 A4 세로 인쇄에 최적화되어 있습니다.</p>
+      <p class="footer-tip">인쇄 팁: 인쇄 창에서 <strong>'배경 그래픽'</strong> 옵션을 체크하면 수준별 색상이 선명하게 출력됩니다.</p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       빠른 미리보기 모달 (팝업 창 안에서 바로 보고 인쇄 가능)
+       ===================================================================== -->
+  <div class="modal-backdrop hidden" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-window">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-badge" id="modalBadge">1학년 · 수학</span>
+          <h2 class="modal-title" id="modalTitle">학습지 미리보기</h2>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-primary" id="modalPrintBtn">🖨️ 바로 인쇄하기</button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-outline" id="modalOpenTabBtn">새 탭으로 열기 ↗</a>
+          <button type="button" class="btn-close" id="modalCloseBtn" aria-label="미리보기 닫기">✕</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <iframe id="previewFrame" title="학습지 미리보기 화면"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- 메인 포털 동작 스크립트 -->
+  <script src="./assets/js/portal.js" defer></script>
+</body>
+</html>
